@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời đại dùng lậu đã thực sự kết thúc chưa?</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        /* Glitch effect for hero title */
+        .glitch-text {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 2px -2px 0px #06b6d4, -2px 2px 0px #f43f5e; }
+            49% { text-shadow: 2px -2px 0px #06b6d4, -2px 2px 0px #f43f5e; }
+            50% { text-shadow: -2px -2px 0px #06b6d4, 2px 2px 0px #f43f5e; }
+            99% { text-shadow: -2px -2px 0px #06b6d4, 2px 2px 0px #f43f5e; }
+            100% { text-shadow: 2px -2px 0px #06b6d4, -2px 2px 0px #f43f5e; }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">🏴‍☠️</span>
+                    <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-rose-400 text-lg sm:text-xl tracking-tight">BYE BYE CRACK?</span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-medium">
+                    <a href="#timeline" class="text-slate-400 hover:text-cyan-400 transition">Lịch sử số</a>
+                    <a href="#quiz" class="text-slate-400 hover:text-cyan-400 transition">Test Nhân Phẩm</a>
+                    <a href="#simulator" class="text-slate-400 hover:text-cyan-400 transition">Bộ tính toán</a>
+                    <a href="#trends" class="text-slate-400 hover:text-cyan-400 transition">Xu hướng số liệu</a>
+                    <a href="#poll" class="text-slate-400 hover:text-cyan-400 transition">Khảo sát</a>
+                </div>
+                <div>
+                    <a href="#quiz" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-4 py-2 rounded-full text-xs sm:text-sm tracking-wide transition shadow-lg shadow-cyan-500/20 flex items-center gap-1.5">
+                        <i class="fa-solid fa-gamepad"></i> Chơi Game
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden py-20 sm:py-32 border-b border-slate-900 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-slate-950">
+        <!-- Abstract grid/glow effects -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b12_1px,transparent_1px),linear-gradient(to_bottom,#1e293b12_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-[300px] h-[300px] bg-rose-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <span class="px-3 py-1.5 text-xs font-semibold tracking-widest text-cyan-400 bg-cyan-950/50 border border-cyan-800/50 rounded-full inline-block mb-6 uppercase">Góc nhìn Văn Hoá Số Việt Nam</span>
+            
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                Thời Đại <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-amber-500">Dùng Lậu</span> <br>
+                <span class="glitch-text text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500">Đã Thực Sự Kết Thúc?</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Từng một thời mua đĩa CD lậu giá 5K hay lọ mọ tìm key crack trên SinhVienIT. Giờ đây chúng ta thanh toán Premium một chạm, xem phim bản quyền và chơi game Steam giảm giá. Chúng ta đang ở đâu trong hành trình chuyển giao này?
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#quiz" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-bold rounded-xl transition duration-300 shadow-xl shadow-cyan-500/20 transform hover:-translate-y-1 text-center">
+                    <i class="fa-solid fa-compass-drafting mr-2"></i> Bắt đầu khám phá
+                </a>
+                <a href="#simulator" class="w-full sm:w-auto px-8 py-4 bg-slate-900 hover:bg-slate-850 text-slate-200 border border-slate-800 hover:border-slate-700 font-semibold rounded-xl transition duration-300 transform hover:-translate-y-1 text-center">
+                    Xem "Giá phải trả" của Crack
+                </a>
+            </div>
+
+            <!-- Quick Pulse Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-20 max-w-3xl mx-auto text-left">
+                <div class="bg-slate-900/50 border border-slate-800/80 p-5 rounded-2xl backdrop-blur-sm">
+                    <div class="text-2xl font-bold text-rose-500 mb-1">92% <i class="fa-solid fa-arrow-down-long text-xs ml-1"></i></div>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Tỷ lệ dùng lậu VN 2005</p>
+                </div>
+                <div class="bg-slate-900/50 border border-slate-800/80 p-5 rounded-2xl backdrop-blur-sm">
+                    <div class="text-2xl font-bold text-emerald-400 mb-1">~65% <i class="fa-solid fa-arrow-trend-down text-xs ml-1"></i></div>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Tỷ lệ dùng lậu VN hiện nay</p>
+                </div>
+                <div class="bg-slate-900/50 border border-slate-800/80 p-5 rounded-2xl backdrop-blur-sm col-span-2 md:col-span-1">
+                    <div class="text-2xl font-bold text-cyan-400 mb-1">1 chạm <i class="fa-solid fa-mobile-screen-button text-xs ml-1"></i></div>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Thanh toán di động phổ biến</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-slate-950 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-bold tracking-wider uppercase text-xs">Cỗ Máy Thời Gian</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 text-white">Lịch sử "Xài Lậu" & "Bản Quyền" tại Việt Nam</h2>
+                <p class="text-slate-400 mt-3">Lướt qua các thời kỳ phát triển để xem tư duy tiêu dùng số của người Việt đã "tiến hoá" vượt bậc như thế nào.</p>
+            </div>
+
+            <!-- Timeline Elements -->
+            <div class="relative border-l border-slate-800 ml-4 sm:ml-8 md:mx-auto md:max-w-4xl">
+                
+                <!-- Era 1 -->
+                <div class="mb-12 relative pl-8 md:pl-0 md:flex md:justify-between md:items-center">
+                    <div class="absolute left-0 top-1.5 -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border-2 border-rose-500 text-rose-500 font-bold z-10">
+                        1
+                    </div>
+                    <div class="md:w-[45%] bg-slate-900/60 border border-slate-800/60 p-6 rounded-2xl hover:border-rose-500/30 transition-all duration-300">
+                        <span class="text-xs font-semibold text-rose-400 tracking-wider">Giai đoạn 2000 - 2008</span>
+                        <h3 class="text-xl font-bold text-white mt-1">Kỷ Nguyên "Đĩa Lậu 5.000đ"</h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                            Mạng Internet ADSL còn rùa bò. Chợ đĩa Tạ Quang Bửu, Bùi Thị Xuân tấp nập. Muốn cài Win XP, chơi Warcraft III hay cài Photoshop thì chỉ có thể ra tiệm mua đĩa CD lậu có dán sẵn mẩu giấy ghi key cài đặt.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-rose-950/50 text-rose-400 text-xs px-2.5 py-1 rounded-md font-mono">#DiaTrang</span>
+                            <span class="bg-rose-950/50 text-rose-400 text-xs px-2.5 py-1 rounded-md font-mono">#WinXPCrack</span>
+                            <span class="bg-rose-950/50 text-rose-400 text-xs px-2.5 py-1 rounded-md font-mono">#GameNgoaiQuan</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block md:w-[45%] text-slate-500 text-sm">
+                        <i class="fa-solid fa-compact-disc text-5xl opacity-20 block mb-2 text-rose-500"></i>
+                        Thời ấy, khái niệm "bản quyền phần mềm" gần như xa xỉ và không tồn tại trong tâm trí người dùng phổ thông. Bản quyền của Win XP lúc đó thậm chí đắt hơn cả chiếc PC đang dùng!
+                    </div>
+                </div>
+
+                <!-- Era 2 -->
+                <div class="mb-12 relative pl-8 md:pl-0 md:flex md:justify-between md:items-center">
+                    <div class="absolute left-0 top-1.5 -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border-2 border-amber-500 text-amber-500 font-bold z-10">
+                        2
+                    </div>
+                    <div class="md:w-[45%] md:order-2 bg-slate-900/60 border border-slate-800/60 p-6 rounded-2xl hover:border-amber-500/30 transition-all duration-300">
+                        <span class="text-xs font-semibold text-amber-400 tracking-wider">Giai đoạn 2009 - 2017</span>
+                        <h3 class="text-xl font-bold text-white mt-1">"Văn hóa Crack" trên các Forum</h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                            Mạng cáp quang bùng nổ. Người dùng chuyển sang tự download. Các diễn đàn huyền thoại như SinhVienIT, VN-Zoom, hay Vn-Sharing hoạt động hết công suất. Từ khóa phổ biến nhất Google: "Photoshop crack full", "IDM crack patch", "phimmoiz".
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-amber-950/50 text-amber-400 text-xs px-2.5 py-1 rounded-md font-mono">#SinhVienIT</span>
+                            <span class="bg-amber-950/50 text-amber-400 text-xs px-2.5 py-1 rounded-md font-mono">#Fshare</span>
+                            <span class="bg-amber-950/50 text-amber-400 text-xs px-2.5 py-1 rounded-md font-mono">#IDMCrack</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block md:w-[45%] md:order-1 md:text-right text-slate-500 text-sm">
+                        <i class="fa-solid fa-folder-open text-5xl opacity-20 block mb-2 text-amber-500"></i>
+                        Thanh toán trực tuyến khó khăn, thẻ VISA chưa phổ biến là lý do chính khiến việc mua bản quyền từ nước ngoài giống như nhiệm vụ bất khả thi đối với học sinh, sinh viên.
+                    </div>
+                </div>
+
+                <!-- Era 3 -->
+                <div class="mb-12 relative pl-8 md:pl-0 md:flex md:justify-between md:items-center">
+                    <div class="absolute left-0 top-1.5 -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 border-2 border-cyan-500 text-cyan-500 font-bold z-10">
+                        3
+                    </div>
+                    <div class="md:w-[45%] bg-slate-900/60 border border-slate-800/60 p-6 rounded-2xl hover:border-cyan-500/30 transition-all duration-300">
+                        <span class="text-xs font-semibold text-cyan-400 tracking-wider">Giai đoạn 2018 - 2023</span>
+                        <h3 class="text-xl font-bold text-white mt-1">Chuyển Giao: Sự Trỗi Dậy của Saas & Sub</h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                            Netflix, Spotify, Youtube Premium vào Việt Nam với giá tối ưu theo vùng. Ví điện tử (Momo, ShopeePay) giúp việc thanh toán dễ như ăn kẹo. Game thủ đổ bộ lên Steam nhờ chính sách giá vùng siêu rẻ. Người ta nhận ra: "Ủa, bỏ vài chục nghìn tiện hơn là đi kiếm link crack lỗi lên lỗi xuống."
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-cyan-950/50 text-cyan-400 text-xs px-2.5 py-1 rounded-md font-mono">#SpotifyFamily</span>
+                            <span class="bg-cyan-950/50 text-cyan-400 text-xs px-2.5 py-1 rounded-md font-mono">#MoMoThanhToan</span>
+                            <span class="bg-cyan-950/50 text-cyan-400 text-xs px-2.5 py-1 rounded-md font-mono">#SteamGiaViet</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block md:w-[45%] text-slate-500 text-sm">
+                        <i class="fa-solid fa-rotate text-5xl opacity-20 block mb-2 text-cyan-400"></i>
+                        "Tiện lợi thắng miễn phí". Sự trỗi dậy của thanh toán số đã thay đổi hành vi tiêu dùng nhanh hơn bất kỳ chiến dịch tuyên truyền chống lậu nào trước đó.
+                    </div>
+                </div>
+
+                <!-- Era 4 -->
+                <div class="relative pl-8 md:pl-0 md:flex md:justify-between md:items-center">
+                    <div class="absolute left-0 top-1.5 -translate-x-1/2 flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500 border-2 border-cyan-400 text-slate-950 font-extrabold z-10">
+                        <i class="fa-solid fa-flag-checkered text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] md:order-2 bg-gradient-to-br from-slate-900 to-cyan-950/50 border border-cyan-500/30 p-6 rounded-2xl shadow-lg shadow-cyan-950/50">
+                        <span class="text-xs font-bold text-cyan-400 tracking-wider uppercase">Hiện Tại & Tương Lai (2026+)</span>
+                        <h3 class="text-xl font-bold text-white mt-1">"Vùng Sạch" Nhưng Chưa Sạch Hẳn</h3>
+                        <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                            Cơ quan quản lý siết chặt các web phim lậu, các nhà phát triển áp dụng bảo mật AI. Tuy nhiên, tình trạng "lậu thế hệ mới" xuất hiện: tài khoản lậu giá rẻ (Netflix share, Youtube Premium qua VPN Thổ Nhĩ Kỳ), lừa đảo bán key dạo trên mạng xã hội vẫn là vấn đề đau đầu.
+                        </p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="bg-cyan-400/10 text-cyan-300 text-xs px-2.5 py-1 rounded-md font-mono">#NetflixShared</span>
+                            <span class="bg-cyan-400/10 text-cyan-300 text-xs px-2.5 py-1 rounded-md font-mono">#ChặnWebLậu</span>
+                            <span class="bg-cyan-400/10 text-cyan-300 text-xs px-2.5 py-1 rounded-md font-mono">#VPNTricks</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block md:w-[45%] md:order-1 md:text-right text-slate-500 text-sm">
+                        <i class="fa-solid fa-shield-halved text-5xl opacity-30 block mb-2 text-cyan-400"></i>
+                        Người dùng sẵn sàng trả tiền hơn, nhưng cơn sốt tăng giá liên tục của các nền tảng streaming (Subscription Fatigue) đang làm bùng nổ lại nhu cầu... quay lại làm hải tặc.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz Section -->
+    <section id="quiz" class="py-20 bg-slate-900 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-rose-400 font-bold tracking-wider uppercase text-xs"><i class="fa-solid fa-dice"></i> Game Tương Tác</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 text-white">Bạn là "Thần Bản Quyền" hay "Vua Lì Đòn"?</h2>
+                <p class="text-slate-400 mt-2">Trả lời nhanh 5 câu hỏi tình huống thực tế sau để đo đếm cấp độ "hải tặc" trong máu bạn.</p>
+            </div>
+
+            <!-- Quiz Card Box -->
+            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <!-- Progress bar -->
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-slate-800">
+                    <div id="quiz-progress" class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- Intro Area -->
+                <div id="quiz-intro" class="text-center py-6">
+                    <div class="w-20 h-20 bg-cyan-950/60 text-cyan-400 border border-cyan-800/60 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-lg shadow-cyan-950/50 animate-bounce">
+                        🏴‍☠️
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Đo độ "Sạch" trong đời sống số</h3>
+                    <p class="text-slate-400 text-sm max-w-md mx-auto mb-8">
+                        Đánh giá cực thực tế về phong cách tiêu thụ: nhạc, phim, phần mềm học tập, làm việc của bạn trong thời đại mới.
+                    </p>
+                    <button onclick="startQuiz()" class="px-8 py-3.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl transition shadow-lg shadow-cyan-500/20">
+                        Bắt đầu test ngay
+                    </button>
+                </div>
+
+                <!-- Questions Area (Hidden by default) -->
+                <div id="quiz-game" class="hidden">
+                    <div class="flex justify-between items-center text-xs text-slate-500 font-semibold mb-6">
+                        <span id="quiz-counter">CÂU HỎI 1/5</span>
+                        <span class="text-cyan-400">UY TÍN SỐ</span>
+                    </div>
+
+                    <h4 id="quiz-question" class="text-lg sm:text-xl font-bold text-white mb-8 leading-relaxed">
+                        Lorem ipsum dolor sit amet?
+                    </h4>
+
+                    <!-- Options -->
+                    <div id="quiz-options" class="space-y-4">
+                        <!-- Options injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Results Area (Hidden by default) -->
+                <div id="quiz-results" class="hidden text-center py-6">
+                    <div id="result-icon" class="w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                        👑
+                    </div>
+                    <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest block mb-1">Kết quả kiểm tra của bạn</span>
+                    <h4 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Danh hiệu: Thần Bản Quyền Gương Mẫu</h4>
+                    <p id="result-desc" class="text-slate-400 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
+                        Bạn cực kỳ chuẩn mực! Mọi thứ bạn dùng từ Adobe, Office cho tới nhạc, phim đều được trả phí đầy đủ. Các nhà phát triển yêu bạn sâu sắc!
+                    </p>
+
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl max-w-sm mx-auto mb-8">
+                        <div class="text-xs text-slate-400 mb-1">Hệ Số Uy Tín Số (Dự kiến):</div>
+                        <div id="result-score" class="text-3xl font-black text-cyan-400">95%</div>
+                    </div>
+
+                    <div class="flex justify-center gap-4">
+                        <button onclick="restartQuiz()" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold text-sm rounded-xl border border-slate-800 transition">
+                            Thử lại <i class="fa-solid fa-rotate-left ml-1"></i>
+                        </button>
+                        <button onclick="shareResults()" class="px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm rounded-xl transition shadow-lg shadow-cyan-500/10">
+                            Chia sẻ kết quả <i class="fa-solid fa-share ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost-Benefit Simulator Section -->
+    <section id="simulator" class="py-20 bg-slate-950 border-t border-slate-900 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_var(--tw-gradient-stops))] from-indigo-950/10 via-transparent to-transparent pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-bold tracking-wider uppercase text-xs">Mô Phỏng Trực Quan</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 text-white">Bảng tính: Dùng Lậu hay Bản Quyền Lời Hơn?</h2>
+                <p class="text-slate-400 mt-3">Chọn các phần mềm/dịch vụ bạn thường xuyên cần xài và xem sự thật về "Chi phí vô hình" của việc tải lậu.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Checkbox Selection (Left Side) -->
+                <div class="lg:col-span-7 bg-slate-900/40 border border-slate-800/80 p-6 sm:p-8 rounded-3xl">
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-cyan-400"></i> Bạn đang cần sử dụng dịch vụ nào?
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Card 1: Windows & Office -->
+                        <label class="block cursor-pointer bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 p-4 rounded-2xl transition duration-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <input type="checkbox" checked id="sim-os" class="w-5 h-5 rounded border-slate-700 text-cyan-500 focus:ring-cyan-500 bg-slate-800" onchange="calculateSavings()">
+                                    <div>
+                                        <div class="font-bold text-white text-sm sm:text-base">Hệ điều hành & Văn phòng (Win 11, Office 365)</div>
+                                        <div class="text-xs text-slate-400">Bản quyền: ~30.000đ/tháng (Gói Family)</div>
+                                    </div>
+                                </div>
+                                <span class="text-cyan-400 font-mono text-xs sm:text-sm">Phổ biến nhất</span>
+                            </div>
+                        </label>
+
+                        <!-- Card 2: Thiết kế (Adobe) -->
+                        <label class="block cursor-pointer bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 p-4 rounded-2xl transition duration-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <input type="checkbox" id="sim-adobe" class="w-5 h-5 rounded border-slate-700 text-cyan-500 focus:ring-cyan-500 bg-slate-800" onchange="calculateSavings()">
+                                    <div>
+                                        <div class="font-bold text-white text-sm sm:text-base">Đồ hoạ chuyên nghiệp (Adobe Photoshop, AI...)</div>
+                                        <div class="text-xs text-slate-400">Bản quyền: ~450.000đ/tháng (Gói Student)</div>
+                                    </div>
+                                </div>
+                                <span class="text-rose-400 font-mono text-xs sm:text-sm">Dễ dính virus crack</span>
+                            </div>
+                        </label>
+
+                        <!-- Card 3: Xem Phim (Netflix / Disney) -->
+                        <label class="block cursor-pointer bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 p-4 rounded-2xl transition duration-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <input type="checkbox" checked id="sim-movies" class="w-5 h-5 rounded border-slate-700 text-cyan-500 focus:ring-cyan-500 bg-slate-800" onchange="calculateSavings()">
+                                    <div>
+                                        <div class="font-bold text-white text-sm sm:text-base">Phim chất lượng cao (Netflix, K+, AppleTV+)</div>
+                                        <div class="text-xs text-slate-400">Bản quyền: ~80.000đ/tháng (Shared/Mobile)</div>
+                                    </div>
+                                </div>
+                                <span class="text-slate-400 font-mono text-xs sm:text-sm">Tránh lừa đảo và quảng cáo bẩn</span>
+                            </div>
+                        </label>
+
+                        <!-- Card 4: Nhạc Premium -->
+                        <label class="block cursor-pointer bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 p-4 rounded-2xl transition duration-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <input type="checkbox" checked id="sim-music" class="w-5 h-5 rounded border-slate-700 text-cyan-500 focus:ring-cyan-500 bg-slate-800" onchange="calculateSavings()">
+                                    <div>
+                                        <div class="font-bold text-white text-sm sm:text-base">Nghe nhạc không quảng cáo (Spotify, Youtube Music)</div>
+                                        <div class="text-xs text-slate-400">Bản quyền: ~19.000đ/tháng (Student/Family)</div>
+                                    </div>
+                                </div>
+                                <span class="text-emerald-400 font-mono text-xs sm:text-sm">Nên sở hữu</span>
+                            </div>
+                        </label>
+
+                        <!-- Card 5: Chơi Game (Steam/Console) -->
+                        <label class="block cursor-pointer bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 p-4 rounded-2xl transition duration-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-4">
+                                    <input type="checkbox" id="sim-games" class="w-5 h-5 rounded border-slate-700 text-cyan-500 focus:ring-cyan-500 bg-slate-800" onchange="calculateSavings()">
+                                    <div>
+                                        <div class="font-bold text-white text-sm sm:text-base">Gaming bom tấn (Steam, GamePass)</div>
+                                        <div class="text-xs text-slate-400">Bản quyền: ~150.000đ/tháng (Ước lượng mua sale)</div>
+                                    </div>
+                                </div>
+                                <span class="text-cyan-400 font-mono text-xs sm:text-sm">Hỗ trợ Cloud Save, Multiplayer</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Simulation Output (Right Side) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- The Cost Display Box -->
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950/40 border border-slate-800 p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                        
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">Kết Quả Phân Tích Thực Tế</h3>
+
+                        <!-- Cost comparisons -->
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <span class="text-sm text-slate-400">Chi phí mua bản quyền định kỳ:</span>
+                                    <span class="text-2xl font-bold text-emerald-400" id="legal-cost">129,000đ</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500">Mức chi trả hợp lý, tiện lợi tối đa, không cần cấu hình phức tạp.</p>
+                            </div>
+
+                            <hr class="border-slate-800">
+
+                            <div>
+                                <div class="flex justify-between items-baseline mb-1">
+                                    <span class="text-sm text-slate-400">Chi phí dùng lậu (Ước tính):</span>
+                                    <span class="text-2xl font-bold text-rose-400">0đ *</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 font-medium text-amber-500">👉 *Nhưng đi kèm "Chi phí ẩn rủi ro":</p>
+                            </div>
+                        </div>
+
+                        <!-- Risk Meter -->
+                        <div class="mt-8 bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+                            <div class="flex justify-between text-xs font-semibold mb-2">
+                                <span class="text-slate-400">Chỉ số rủi ro an ninh mạng</span>
+                                <span class="text-rose-500" id="risk-score-text">Trung bình (45%)</span>
+                            </div>
+                            <!-- Bar -->
+                            <div class="h-2 bg-slate-850 rounded-full overflow-hidden">
+                                <div id="risk-bar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 w-[45%] transition-all duration-300"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2.5 leading-relaxed" id="risk-advice">
+                                Nguy cơ dính mã độc tống tiền (Ransomware), lộ lọt tài khoản ngân hàng, mất dữ liệu cá nhân quan trọng khi sử dụng phần mềm bẻ khóa không an toàn.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Insight Note Card -->
+                    <div class="bg-slate-900/50 border border-slate-800/80 p-5 rounded-2xl flex items-start gap-3.5">
+                        <span class="text-2xl mt-0.5">💡</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white uppercase tracking-wider mb-1">Bạn có biết?</h4>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Theo khảo sát, 75% các link tải crack/phim lậu tại Việt Nam đều chứa ít nhất một loại mã độc quảng cáo nguy hại (Adware) hoặc mã độc đào coin ẩn (CoinMiner). Chi phí khôi phục dữ liệu hoặc cài lại máy tính tốn kém hơn nhiều lần tiền mua bản quyền!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trends and Data Visualization Section -->
+    <section id="trends" class="py-20 bg-slate-900 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Data insight (Left Side) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-cyan-400 font-bold tracking-wider uppercase text-xs">Cận cảnh số liệu</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Biểu đồ sụt giảm tỷ lệ vi phạm bản quyền</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Từ mức khủng khiếp trên 90% ở thời kỳ sơ khai của Internet Việt Nam, tỷ lệ vi phạm bản quyền thương mại của người Việt đã giảm mạnh xuống qua các mốc thời gian lớn.
+                    </p>
+                    
+                    <div class="space-y-4 pt-4">
+                        <div class="flex gap-3.5 items-start">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-950/50 border border-emerald-800/30 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-arrow-trend-down"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Chính sách giá theo vùng (Regional Pricing)</h4>
+                                <p class="text-xs text-slate-400">Các ông lớn công nghệ như Microsoft, Steam, Apple áp dụng mức giá siêu rẻ cho người tiêu dùng Việt Nam, thúc đẩy chuyển đổi thói quen.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3.5 items-start">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-950/50 border border-cyan-800/30 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
+                                <i class="fa-solid fa-shield"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Cơ chế quản lý gắt gao</h4>
+                                <p class="text-xs text-slate-400">Các nhà mạng đồng loạt chặn truy cập hàng nghìn web xem phim lậu lớn nhỏ, tạo thói quen tìm kiếm nguồn phát chuẩn mực.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Chart (Right Side) -->
+                <div class="lg:col-span-7 bg-slate-950 border border-slate-800 p-6 sm:p-8 rounded-3xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h3 class="font-bold text-white text-base">Tỷ lệ sử dụng phần mềm vi phạm bản quyền</h3>
+                            <p class="text-xs text-slate-500">Nguồn dữ liệu tham chiếu & ước tính (2005 - 2026)</p>
+                        </div>
+                        <span class="bg-emerald-950 text-emerald-400 text-xs px-2.5 py-1 rounded-md font-semibold">Giảm sâu</span>
+                    </div>
+
+                    <!-- Chart Container -->
+                    <div class="relative w-full h-72">
+                        <canvas id="piracyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Poll Section -->
+    <section id="poll" class="py-20 bg-slate-950 relative border-b border-slate-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+            <span class="text-amber-400 font-bold tracking-wider uppercase text-xs">Biểu quyết cộng đồng</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 text-white">Quan điểm của bạn thế nào?</h2>
+            <p class="text-slate-400 mt-3 max-w-xl mx-auto">Cuộc chiến dẹp bỏ web lậu vẫn là chủ đề tranh luận nóng hổi. Đâu là lựa chọn thực tế nhất của bạn hiện nay?</p>
+
+            <!-- Poll Box -->
+            <div class="mt-12 bg-slate-900/60 border border-slate-800/60 p-6 sm:p-10 rounded-3xl max-w-2xl mx-auto">
+                <div id="poll-vote-area" class="space-y-4">
+                    <button onclick="submitVote('legit')" class="w-full text-left p-4 rounded-2xl bg-slate-950 hover:bg-cyan-950/20 border border-slate-800 hover:border-cyan-500/50 transition duration-200 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl">🌱</span>
+                            <span class="font-medium text-slate-200 group-hover:text-cyan-400 transition text-sm sm:text-base">Nói KHÔNG hoàn toàn với lậu. Tiện lợi & tôn trọng bản quyền!</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-cyan-400 transition"></i>
+                    </button>
+
+                    <button onclick="submitVote('hybrid')" class="w-full text-left p-4 rounded-2xl bg-slate-950 hover:bg-amber-950/20 border border-slate-800 hover:border-amber-500/50 transition duration-200 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl">⚡</span>
+                            <span class="font-medium text-slate-200 group-hover:text-amber-400 transition text-sm sm:text-base">Tuỳ tình huống, có tiền thì mua, cái nào đắt quá thì xài lậu.</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-amber-400 transition"></i>
+                    </button>
+
+                    <button onclick="submitVote('pirate')" class="w-full text-left p-4 rounded-2xl bg-slate-950 hover:bg-rose-950/20 border border-slate-800 hover:border-rose-500/50 transition duration-200 flex items-center justify-between group">
+                        <div class="flex items-center gap-4">
+                            <span class="text-2xl">🏴‍☠️</span>
+                            <span class="font-medium text-slate-200 group-hover:text-rose-400 transition text-sm sm:text-base">Mãi mãi là "Hải Tặc". Miễn phí luôn là ưu tiên hàng đầu!</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-rose-400 transition"></i>
+                    </button>
+                </div>
+
+                <!-- Poll Results Area (Hidden by default) -->
+                <div id="poll-result-area" class="hidden space-y-6 py-4">
+                    <h3 class="font-bold text-white text-lg">Biểu Quyết Cộng Đồng Trực Tiếp</h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Option 1 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-cyan-400">100% Bản quyền gương mẫu</span>
+                                <span id="v-legit-pct" class="text-slate-400">45%</span>
+                            </div>
+                            <div class="h-3 bg-slate-950 rounded-full overflow-hidden">
+                                <div id="v-legit-bar" class="h-full bg-cyan-500 transition-all duration-500" style="width: 45%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Option 2 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-amber-400">Linh hoạt (Hybrid)</span>
+                                <span id="v-hybrid-pct" class="text-slate-400">40%</span>
+                            </div>
+                            <div class="h-3 bg-slate-950 rounded-full overflow-hidden">
+                                <div id="v-hybrid-bar" class="h-full bg-amber-400 transition-all duration-500" style="width: 40%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Option 3 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-rose-500">Hải tặc kiên trung (Free First)</span>
+                                <span id="v-pirate-pct" class="text-slate-400">15%</span>
+                            </div>
+                            <div class="h-3 bg-slate-950 rounded-full overflow-hidden">
+                                <div id="v-pirate-bar" class="h-full bg-rose-500 transition-all duration-500" style="width: 15%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 mt-4 italic">Cảm ơn bạn đã tham gia biểu quyết! Thói quen số của bạn phản ánh sự thay đổi thâm nhập số tại Việt Nam.</p>
+                    <button onclick="resetPoll()" class="mt-4 text-xs font-bold text-slate-400 hover:text-white underline transition">
+                        Bình chọn lại
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950 text-slate-500 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center space-y-6">
+            <div class="flex justify-center space-x-6">
+                <a href="#timeline" class="hover:text-slate-300 transition text-sm">Lịch sử số</a>
+                <a href="#quiz" class="hover:text-slate-300 transition text-sm">Trắc nghiệm</a>
+                <a href="#simulator" class="hover:text-slate-300 transition text-sm">Bảng tính</a>
+                <a href="#trends" class="hover:text-slate-300 transition text-sm">Xu hướng</a>
+            </div>
+            
+            <p class="text-xs text-slate-600 max-w-xl mx-auto leading-relaxed">
+                Nội dung mang tính chất phân tích tổng hợp sự thay đổi thói quen mua sắm bản quyền và tình hình vi phạm bản quyền tại Việt Nam. Không khuyến khích hay quảng cáo cho hành vi sử dụng sản phẩm bẻ khóa phi pháp.
+            </p>
+
+            <div class="text-xs text-slate-700">
+                &copy; 2026 Việt Nam Digital Culture. Bản quyền thuộc về kỷ nguyên số phát triển.
+            </div>
+        </div>
+    </footer>
+
+    <!-- MESSAGE TOAST CONTAINER (Instead of alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 border border-slate-800 text-slate-200 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3">
+        <span class="text-xl" id="toast-icon">✨</span>
+        <span class="text-xs sm:text-sm font-semibold" id="toast-text">Đã sao chép liên kết!</span>
+    </div>
+
+    <script>
+        // --- QUIZ DATA ---
+        const quizQuestions = [
+            {
+                question: "Khi cần dùng Microsoft Office (Word, Excel) để làm bài tập/công việc, bạn sẽ:",
+                options: [
+                    { text: "Lên Google gõ ngay 'tải office crack full sinhvienit' kèm tắt Windows Defender.", score: 10 },
+                    { text: "Mua key bản quyền giá rẻ 50k bán dạo trôi nổi trên các chợ mạng xã hội.", score: 50 },
+                    { text: "Mua gói Office 365 Family cùng nhóm bạn, chia ra khoảng 30.000đ/tháng.", score: 100 }
+                ]
+            },
+            {
+                question: "Một bộ phim điện ảnh bom tấn yêu thích vừa chiếu rạp được 2 tuần, bạn sẽ:",
+                options: [
+                    { text: "Tìm link phim lậu chất lượng 'CAM' mờ căm đầy quảng cáo cá độ bóng đá để xem đỡ thèm.", score: 10 },
+                    { text: "Chờ phim có bản HD trên Netflix hay thuê trực tiếp trên Apple TV với giá 50k.", score: 100 },
+                    { text: "Tìm link download Torrent bản BluRay về ổ cứng để lưu trữ và xem offline nét căng.", score: 40 }
+                ]
+            },
+            {
+                question: "Bạn thấy tựa game yêu thích nhất của mình đang được bán với giá 350.000đ trên Steam:",
+                options: [
+                    { text: "Đợi ngày Steam Sale lớn hạ giá hoặc quẹt thẻ mua ngay để ủng hộ nhà phát triển.", score: 100 },
+                    { text: "Gõ tìm kiếm 'game crack link google drive', sẵn sàng giải nén chịu lỗi win.", score: 10 },
+                    { text: "Thuê acc phụ dùng chung (offline activation) giá rẻ 20.000đ trên mạng.", score: 40 }
+                ]
+            },
+            {
+                question: "Bạn nghe nhạc hàng ngày như thế nào?",
+                options: [
+                    { text: "Xài Spotify Premium / Youtube Premium gia đình chính chủ để nghe offline và không bị gián đoạn.", score: 100 },
+                    { text: "Tải app mod/crack để có tính năng Premium miễn phí mặc dù thỉnh thoảng lỗi.", score: 20 },
+                    { text: "Nghe Youtube thường bị chèn quảng cáo hoặc dùng trình duyệt Brave chặn quảng cáo.", score: 60 }
+                ]
+            },
+            {
+                question: "Bạn có lo ngại về việc thiết bị nhiễm mã độc, trojan khi tải phần mềm lậu?",
+                options: [
+                    { text: "Sợ chứ, đó là lý do giờ mình ưu tiên dùng phần mềm nguồn mở hoặc mua bản quyền.", score: 100 },
+                    { text: "Sợ nhưng vì nghèo nên chấp nhận sống chung với lũ, cài sẵn trình diệt virus miễn phí gánh.", score: 50 },
+                    { text: "Kệ, hên xui thôi chứ từ xưa giờ tải suốt có thấy bị sao đâu!", score: 10 }
+                ]
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let totalScore = 0;
+
+        // --- START QUIZ ---
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-game').classList.remove('hidden');
+            currentQuestionIndex = 0;
+            totalScore = 0;
+            showQuestion();
+        }
+
+        // --- SHOW QUESTION ---
+        function showQuestion() {
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            
+            // Progress Update
+            const progressPercent = ((currentQuestionIndex) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+            document.getElementById('quiz-counter').textContent = `CÂU HỎI ${currentQuestionIndex + 1}/${quizQuestions.length}`;
+            
+            // Question Text
+            document.getElementById('quiz-question').textContent = currentQuestion.question;
+
+            // Options container
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 transition duration-200 text-sm sm:text-base text-slate-300 hover:text-white flex items-center justify-between";
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-500"></i>
+                `;
+                btn.onclick = () => selectOption(opt.score);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // --- SELECT OPTION ---
+        function selectOption(score) {
+            totalScore += score;
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < quizQuestions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- SHOW RESULTS ---
+        function showResults() {
+            document.getElementById('quiz-progress').style.width = '100%';
+            document.getElementById('quiz-game').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            const avgScore = Math.round(totalScore / quizQuestions.length);
+            document.getElementById('result-score').textContent = `${avgScore}%`;
+
+            const iconEl = document.getElementById('result-icon');
+            const titleEl = document.getElementById('result-title');
+            const descEl = document.getElementById('result-desc');
+
+            if (avgScore >= 80) {
+                iconEl.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 bg-cyan-950/80 text-cyan-400 border-2 border-cyan-400";
+                iconEl.textContent = "👑";
+                titleEl.textContent = "Hệ Bản Quyền Tinh Khiết";
+                descEl.textContent = "Bạn là công dân số chuẩn mực! Bạn trân trọng công sức của nhà phát triển, yêu thích sự tiện lợi, an toàn bảo mật và sẵn sàng trả phí hợp lý cho cuộc sống số tiện nghi.";
+            } else if (avgScore >= 45) {
+                iconEl.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 bg-amber-950/80 text-amber-400 border-2 border-amber-400";
+                iconEl.textContent = "⚖️";
+                titleEl.textContent = "Hệ Linh Hoạt (Hybrid Hacker)";
+                descEl.textContent = "Bạn biết ranh giới bảo mật nhưng ngân sách là yếu tố khiến bạn phân vân. Những dịch vụ quan trọng hoặc rẻ bạn sẽ mua chính chủ, các tựa game/phần mềm giá cao hơn bạn thỉnh thoảng vẫn tìm cách lách luật.";
+            } else {
+                iconEl.className = "w-24 h-24 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 bg-rose-950/80 text-rose-400 border-2 border-rose-400 animate-pulse";
+                iconEl.textContent = "🏴‍☠️";
+                titleEl.textContent = "Hải Tặc Kiên Trung";
+                descEl.textContent = "Jack Sparrow gọi bạn là sư phụ! Thói quen dùng lậu bám sâu trong cuộc sống hàng ngày của bạn. Hãy cẩn trọng với mã độc bảo mật ẩn giấu sau những file crack miễn phí ấy nhé!";
+            }
+        }
+
+        // --- RESTART QUIZ ---
+        function restartQuiz() {
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-intro').classList.remove('hidden');
+            document.getElementById('quiz-progress').style.width = '0%';
+        }
+
+        // --- SHARE RESULTS ---
+        function shareResults() {
+            const dummyText = `Tôi đã đạt điểm số uy tín ${document.getElementById('result-score').textContent} cho nhân phẩm số bản quyền tại website "Thời đại dùng lậu kết thúc chưa!". Khám phá ngay!`;
+            
+            // Clipboard Copy
+            const tempInput = document.createElement("input");
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast("🔗 Đã copy đường dẫn web để bạn dễ dàng chia sẻ!");
+        }
+
+        // --- SHOW TOAST MESSAGE ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+        }
+
+        // --- COST & RISK CALCULATOR ---
+        function calculateSavings() {
+            let totalLegalPrice = 0;
+            let riskFactor = 10; // Base baseline risk (safe)
+
+            const os = document.getElementById('sim-os').checked;
+            const adobe = document.getElementById('sim-adobe').checked;
+            const movies = document.getElementById('sim-movies').checked;
+            const music = document.getElementById('sim-music').checked;
+            const games = document.getElementById('sim-games').checked;
+
+            if (os) {
+                totalLegalPrice += 30000;
+                riskFactor += 15;
+            }
+            if (adobe) {
+                totalLegalPrice += 450000;
+                riskFactor += 40;
+            }
+            if (movies) {
+                totalLegalPrice += 80000;
+                riskFactor += 10;
+            }
+            if (music) {
+                totalLegalPrice += 19000;
+                riskFactor += 5;
+            }
+            if (games) {
+                totalLegalPrice += 150000;
+                riskFactor += 25;
+            }
+
+            // Cap risk at 95% maximum to keep realistic
+            if (riskFactor > 95) riskFactor = 95;
+            if (!os && !adobe && !movies && !music && !games) riskFactor = 0;
+
+            // Update DOM
+            document.getElementById('legal-cost').textContent = `${totalLegalPrice.toLocaleString('vi-VN')}đ / tháng`;
+            
+            const bar = document.getElementById('risk-bar');
+            const scoreText = document.getElementById('risk-score-text');
+            const adviceText = document.getElementById('risk-advice');
+
+            bar.style.width = `${riskFactor}%`;
+
+            if (riskFactor === 0) {
+                scoreText.className = "text-emerald-400";
+                scoreText.innerHTML = "Tuyệt đối an toàn (0%)";
+                adviceText.textContent = "Bạn không sử dụng phần mềm bẻ khóa nào được khảo sát. Thiết bị của bạn an toàn tuyệt đối khỏi mã độc từ nguồn lậu!";
+            } else if (riskFactor < 30) {
+                scoreText.className = "text-emerald-400";
+                scoreText.innerHTML = `Thấp (${riskFactor}%)`;
+                adviceText.textContent = "Mức độ đe dọa thấp. Việc dùng lậu nhạc hay phim ít mang nguy cơ dính mã độc tống tiền trực tiếp, nhưng hãy đề phòng quảng cáo lừa đảo.";
+            } else if (riskFactor < 60) {
+                scoreText.className = "text-amber-500";
+                scoreText.innerHTML = `Trung bình (${riskFactor}%)`;
+                adviceText.textContent = "Nguy cơ lộ lọt dữ liệu hoặc dính adware trung bình. Các chương trình bẻ khóa hệ điều hành, office giả mạo thường cài cắm virus ngầm lấy thông tin trình duyệt.";
+            } else {
+                scoreText.className = "text-rose-500 font-extrabold animate-pulse";
+                scoreText.innerHTML = `🚨 RẤT CAO (${riskFactor}%)`;
+                adviceText.textContent = "Cực kỳ nguy hiểm! Bộ cài Adobe lậu và các tựa game crack nặng chứa đầy mã độc đánh cắp mật khẩu ví điện tử, tài khoản ngân hàng và các tệp dữ liệu cá nhân.";
+            }
+        }
+
+        // --- POLL SYSTEM ---
+        function submitVote(choice) {
+            let votes = JSON.parse(localStorage.getItem('piracy_poll_votes')) || { legit: 212, hybrid: 184, pirate: 68 };
+            
+            // Increment corresponding choice
+            votes[choice] = (votes[choice] || 0) + 1;
+            
+            // Save to LocalStorage
+            localStorage.setItem('piracy_poll_votes', JSON.stringify(votes));
+            
+            displayPollResults(votes);
+            showToast("🗳️ Cảm ơn bạn đã đóng góp quan điểm!");
+        }
+
+        function displayPollResults(votes) {
+            const total = votes.legit + votes.hybrid + votes.pirate;
+            const pLegit = Math.round((votes.legit / total) * 100);
+            const pHybrid = Math.round((votes.hybrid / total) * 100);
+            const pPirate = Math.round((votes.pirate / total) * 100);
+
+            // Update text percents
+            document.getElementById('v-legit-pct').textContent = `${pLegit}% (${votes.legit} phiếu)`;
+            document.getElementById('v-hybrid-pct').textContent = `${pHybrid}% (${votes.hybrid} phiếu)`;
+            document.getElementById('v-pirate-pct').textContent = `${pPirate}% (${votes.pirate} phiếu)`;
+
+            // Update visual progress bars
+            document.getElementById('v-legit-bar').style.width = `${pLegit}%`;
+            document.getElementById('v-hybrid-bar').style.width = `${pHybrid}%`;
+            document.getElementById('v-pirate-bar').style.width = `${pPirate}%`;
+
+            // Swap view
+            document.getElementById('poll-vote-area').classList.add('hidden');
+            document.getElementById('poll-result-area').classList.remove('hidden');
+        }
+
+        function resetPoll() {
+            document.getElementById('poll-vote-area').classList.remove('hidden');
+            document.getElementById('poll-result-area').classList.add('hidden');
+        }
+
+        // --- INITIALIZE POLL & CHART ON LOAD ---
+        window.onload = function() {
+            // Check if user voted before
+            const savedVotes = localStorage.getItem('piracy_poll_votes');
+            if (savedVotes) {
+                displayPollResults(JSON.parse(savedVotes));
+            }
+
+            // Calculate initial simulator state
+            calculateSavings();
+
+            // Draw Chart.js
+            const ctx = document.getElementById('piracyChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2005', '2010', '2015', '2018', '2021', '2024', '2026 (Dự báo)'],
+                    datasets: [
+                        {
+                            label: 'Tỷ lệ vi phạm bản quyền (%)',
+                            data: [92, 85, 78, 74, 68, 65, 59],
+                            borderColor: '#06b6d4',
+                            backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.3,
+                            pointBackgroundColor: '#06b6d4',
+                            pointBorderColor: '#fff',
+                            pointHoverRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: {
+                                color: '#1e293b'
+                            },
+                            ticks: {
+                                color: '#94a3b8',
+                                font: {
+                                    family: 'Inter',
+                                    size: 11
+                                }
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#94a3b8',
+                                font: {
+                                    family: 'Inter',
+                                    size: 11
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
